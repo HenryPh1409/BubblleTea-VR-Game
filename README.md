@@ -56,10 +56,4 @@ V8 has a fresh save slot. The browser and Unity save separately. Closing during 
 
 With supported hand tracking, pinch the right thumb and index finger to travel to a station, then pinch again to interact. At 08, hold a pinch on either hand near the shaker. Outside the shake step, left pinch opens the menu. Left pinch moves the selection and right pinch confirms.
 
-## For the team
 
-- Open the V8 demo scene to play the career. The reusable store prefab supplies station triggers and drink gates for a separate manager. The demo scenes have their own shop copies.
-- The full ZIP contains the package manifest and OpenXR setup tools. For a team project already configured for XR, import the separate V8 package and open the V8 scene. Pick one installation method.
-- The menu and campaign rules live in `MoriMenu.cs` and `MoriCareer.cs`. The player-facing UI uses `MoriHud.cs`. The customer motions, waiting area and props use `MoriPerformance.cs`. Mesh resources are under `Resources/MoriCastV8`.
-- Local progress uses the PlayerPrefs key `MoriTea.Career.v8`. The regular seal duration comes from `MoriTeaStore > Mori Shop > Seal Seconds`. In desktop Play Mode, press T to check contacts in all ten zones.
-- The C# gameplay logic was tested across all five timed shifts using Unity substitutes. The browser preview is a separate interactive implementation. Verify first import, trigger physics, input and stereo rendering on your own Unity installation and headset before demo day.
