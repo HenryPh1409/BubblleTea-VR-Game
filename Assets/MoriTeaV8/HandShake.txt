@@ -1,0 +1,55 @@
+MORI TEA V8    /    Headset and desktop controls
+
+Play the full shift
+
+Open Assets/MoriTeaV8/Scenes/MoriTea_Demo.unity. The customer, ingredient props and ticket appear when you press Play. Both eyes use the Main Camera under Player. The player body follows the tracked head. Use the rig in this scene on its own.
+
+1. At 10, read the customer's request. Press either trigger to take the order and start the level timer. Read the goal and time above the counter.
+2. Press A on the right Touch controller to move to the next listed station. Use a trigger there. Watch the cup lift, the requested drink pour and each topping fall. Wait for each action to finish.
+3. At 08, reach for the shaker. The contact point turns green when you are close enough. Hold Grip on either hand, move it about 10 to 15 cm and return. Do this eight times. Each completed motion fills one slot and sends up a burst of bubbles. Releasing between shakes keeps completed slots. Release Grip. The sealer should say READY.
+4. Move to 09 and press a trigger once. Watch the film press close and wait for the timer. At 10, press a trigger to hand the drink over. Wait for the customer to take it.
+5. The customer reacts and leaves automatically. Use the trigger to ask about the drink or say goodbye sooner. For double orders, the same guest stays for a second cup. Keep serving after the goal. Results appear at 0:00. A first clear pays 20 extra coins.
+
+Right A moves to the next station. Left stick walks. Right stick turns in 45 degree steps. Left X toggles the list. Right B retries the current order. If the reach feels awkward, release the grip, face forward and press A to line up with the station. Stay within your headset boundary.
+
+Timed levels
+
+1. First pour (90 s)   Sell at least two drinks. Check the changing cup size and topping.
+2. Fruit break (100 s)   Mango juice with jelly and ice, then bubble tea.
+3. Tea flight (120 s)   Plain black tea without ice, bubble tea and mango juice.
+4. Speed streak (120 s)   Serve two consecutive drinks in under 40 seconds each. If a guest leaves, the streak resets but the best streak still counts. Three guests wait in line.
+5. Double tickets (150 s)   Complete two double orders. Keep making pairs until time runs out.
+
+Station 03 automatically pours the requested base. All recipes require eight shakes and sealing. The main countdown continues between guests. Opening the menu pauses it. A timeout keeps paid sales. Mango juice unlocks after level 1 and black tea after level 2. Consecutive cups use different drinks as soon as you have two recipes.
+
+Bare hands on a supported runtime
+
+Enable your headset's optical hand tracking and the OpenXR Hand Tracking Subsystem feature. On a project that imported the portable package, install XR Hands and run Tools > MORI V8 > Enable XR Hands input for your active build target. The full project already defines MORI_XR_HANDS.
+
+Pinch your right thumb and index finger together and release. Away from the requested station, one pinch takes you there. At the correct station, a fresh pinch interacts. At 08, pinch near the shaker and maintain the pinch while moving the same hand back and forth. Release and pinch again to travel. Only the tracked hand motion counts. Support depends on the runtime and device. Use controllers if the runtime supplies no hand joints.
+
+Upgrade shop and level map
+
+Use left Y or left pinch to open Upgrades. Select a row with the left stick or another left pinch. A, the trigger or a right pinch confirms. B goes back. A left pinch near an eligible shaker grabs it instead.
+
+On desktop, U opens Upgrades and L opens the level map. Click a menu row or use arrow keys and Enter. Click a row on the recipe card to travel.
+
+The first table costs 45 coins and the second costs 85. Each seats a waiting guest and adds 5 coins per sale. The tip jar costs 90 and adds 10 per sale. The quick sealer costs 120 and halves the timer. After level 2 open Garden Cafe for 85. After level 4 open Lantern Lane for 165. Use the map to revisit previous levels. Coins and purchases persist across play sessions on the same device. Practice earns no coins.
+
+Desktop rehearsal
+
+Use 1 through 9 to move to the numbered stations and 0 for station 10. Press E to interact. WASD walks and right mouse drag looks around. At 08, hold the left mouse button on the shaker and drag up and down eight times. Release before moving to 09. R retries the order. Press T in desktop Play Mode to test the ten trigger volumes. Check the Console for the result.
+
+MoriTea_HandShake.unity starts at 08 with the first drink prepared. Use it to check the grip, movement, timer and handoff.
+
+Team integration
+
+The portable package keeps your project settings and XR provider. It requires Unity UI, the Physics, Audio, IMGUI and XR modules and a configured XR provider for VR. Use Tools > MORI V8 > Register station tags if the project does not have the ten Mori tags after import.
+
+The full scenes include a player and a copy of the shop. The separate MoriTeaStore prefab provides station triggers, the shaker and the seal gate for your own order manager. It does not add a customer or player on its own. Use one player body tagged Player with a non-trigger capsule and a kinematic Rigidbody. Set MoriShop.playerBody to that capsule and MoriGrab.head to the tracked camera. Use a single camera tagged MainCamera.
+
+Call MoriShop.Interact on the pressed edge of an input. Call SetShakeAllowed(false) while your own order manager waits for ingredients and SetShakeAllowed(true) when ready. ResetDrink cancels the timer and clears shake progress. MoriZone.onUse fires on a successful station action. At the shaker this happens on the eighth pair, at the sealer on timer completion, and at delivery on the handoff. The full shift also provides onOrderAccepted, onCustomerReview, onSealStarted, onSealComplete, onShakePair and onShakeComplete.
+
+Device test still required
+
+Check tracking, controller profiles, physical reach, the readability of both eyes, haptics where available, and the full order flow on your target headset. The desktop contact check cannot validate headset tracking.

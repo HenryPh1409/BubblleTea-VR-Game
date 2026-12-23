@@ -1,0 +1,1 @@
+Set up the PC OpenXR loader once if unconfigured. See README.md.
