@@ -1,4 +1,4 @@
-# Mori Tea VR V8
+# Bubble Tea VR V8
 
 Open this folder in Unity Hub with **Unity 2022.3.62f1**. Wait for Package Manager to finish. If prompted to enable the new Input System, accept and restart. Open [MoriTea_Demo.unity](Assets/MoriTeaV8/Scenes/MoriTea_Demo.unity) and press Play. Make sure the Game view is focused. The customer, animated props and left checklist appear during Play.
 
